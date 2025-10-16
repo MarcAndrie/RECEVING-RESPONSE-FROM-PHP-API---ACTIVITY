@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classic Pinoy Snacks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>🥔 Classic Pinoy Snacks Revival 🥤</h1>
+
+  <div class="snack-container">
+    <form class="snack-form" data-snack="E-Baguio Strawbeyy milk corn ball" data-price="1">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr9MLw0vBtWv2cZqvorZRAvNi7TAaM44bFYQ&s" alt="cornball">
+      <h2>Baguio Strawbeyy milk corn ball - ₱1</h2>
+      <input type="number" name="cash" placeholder="Cash (₱)" min="1" required>
+      <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+      <button type="submit">Buy</button>
+      <p class="result"></p>
+    </form>
+
+    <form class="snack-form" data-snack="natadecoco" data-price="3">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5DbvRwrEB2JoztUE_fUpFJpuUGJwF4HLl0w&s" alt="natadecoco">
+      <h2>natadecoco - ₱3</h2>
+      <input type="number" name="cash" placeholder="Cash (₱)" min="1" required>
+      <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+      <button type="submit">Buy</button>
+      <p class="result"></p>
+    </form>
+
+    <form class="snack-form" data-snack="pande cake" data-price="7">
+      <img src="https://subselfie.com/wp-content/uploads/2021/07/3.png?w=816" alt="pandacake">
+      <h2>Panda cake - ₱7</h2>
+      <input type="number" name="cash" placeholder="Cash (₱)" min="1" required>
+      <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+      <button type="submit">Buy</button>
+      <p class="result"></p>
+    </form>
+  </div>
+
+  <script>
+    document.querySelectorAll(".snack-form").forEach(form => {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const cash = form.querySelector('input[name="cash"]').value;
+        const quantity = form.querySelector('input[name="quantity"]').value;
+        const snack = form.dataset.snack;
+        const price = form.dataset.price;
+        const result = form.querySelector(".result");
+
+        result.style.opacity = "1"; // Reset visibility
+
+        try {
+          const res = await fetch("api.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ snack, cash, quantity, price })
+          });
+
+          const data = await res.json();
+          if (data.success) {
+            result.textContent = `✅ ${data.message}`;
+            result.style.color = "#00ff88";
+          } else {
+            result.textContent = `❌ ${data.message}`;
+            result.style.color = "#ff5555";
+          }
+
+          // ✨ Fade out after 5 seconds
+          setTimeout(() => {
+            result.style.opacity = "0";
+            setTimeout(() => result.textContent = "", 500); // clear after fade
+          }, 5000);
+
+        } catch (err) {
+          result.textContent = "⚠️ Server error: Invalid JSON response.";
+          result.style.color = "orange";
+          setTimeout(() => {
+            result.style.opacity = "0";
+            setTimeout(() => result.textContent = "", 500);
+          }, 5000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

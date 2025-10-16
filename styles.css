@@ -1,0 +1,147 @@
+/* === Classic Pinoy Snacks Revival - Final Styles === */
+
+/* general reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #0d0d0d;
+  color: #fff;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* header title */
+h1 {
+  font-size: 2rem;
+  color: #ffcc00;
+  margin-top: 30px;
+  margin-bottom: 50px;
+  text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+/* container for all snacks */
+.snack-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 0 auto 60px;
+  width: 90%;
+  max-width: 1100px;
+}
+
+/* individual snack card */
+.snack-form {
+  background: #141414;
+  padding: 20px;
+  border-radius: 20px;
+  width: 260px;
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.snack-form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* snack image fix */
+.snack-form img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* snack title */
+.snack-form h2 {
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: 10px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* input fields */
+.snack-form input {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  background-color: #1f1f1f;
+  color: #fff;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.snack-form input:focus {
+  background-color: #262626;
+}
+
+/* buy button */
+.snack-form button {
+  background-color: #ffcc00;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.snack-form button:hover {
+  background-color: #e6b800;
+}
+
+/* result text area */
+.result {
+  min-height: 20px;
+  margin-top: 10px;
+  color: #ffcc00;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: opacity 0.5s ease;
+}
+
+/* responsive layout */
+@media (max-width: 900px) {
+  .snack-container {
+    gap: 20px;
+  }
+
+  .snack-form {
+    width: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .snack-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .snack-form {
+    width: 85%;
+    max-width: 300px;
+  }
+}
